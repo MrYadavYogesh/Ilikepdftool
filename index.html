@@ -1,0 +1,873 @@
+<script type='text/javascript' src='//pupilchangesjustified.com/96/4a/5b/964a5bb161528b754e8b66080c91d9bd.js'></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Like PDF - Free Online PDF Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --primary-dark: #e84118;
+            --secondary-color: #2f3542;
+            --light-color: #f1f2f6;
+            --dark-color: #1e272e;
+            --success-color: #2ed573;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            animation: bounce 2s infinite;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="white"><path d="M30,10 L50,30 L70,10 L90,30 L70,50 L90,70 L70,90 L50,70 L30,90 L10,70 L30,50 L10,30 Z"/></svg>');
+            background-size: 80px;
+            z-index: 1;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            margin: 0.8rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tool-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .tool-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover .tool-icon {
+            transform: scale(1.1);
+        }
+        
+        .tool-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        .tool-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 71, 87, 0.4);
+        }
+        
+        .btn i {
+            font-size: 1rem;
+        }
+        
+        /* Features Section */
+        .features {
+            margin-top: 5rem;
+            background-color: white;
+            padding: 3rem 0;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        
+        .feature-card {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            background-color: rgba(255, 71, 87, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .feature-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .feature-content p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Animations */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-15px);}
+            60% {transform: translateY(-7px);}
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-bg"></div>
+        <div class="header-content">
+            <div class="logo">
+                <i class="far fa-file-pdf"></i>
+                <span>I Like PDF</span>
+            </div>
+            <p class="tagline">Your complete, free PDF solution</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="section-title">
+            <h2>Popular PDF Tools</h2>
+        </div>
+        
+        <div class="tools-grid">
+            <!-- PDF to Word -->
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-file-word"></i></div>
+                <h3 class="tool-title">PDF to Word</h3>
+                <p class="tool-desc">Convert PDF files to editable Word documents while preserving formatting</p>
+                <a href="#" class="btn"><i class="fas fa-upload"></i> Select Files</a>
+            </div>
+            
+            <!-- Word to PDF -->
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-file-pdf"></i></div>
+                <h3 class="tool-title">Word to PDF</h3>
+                <p class="tool-desc">Convert DOC or DOCX files to high-quality PDF documents</p>
+                <a href="#" class="btn"><i class="fas fa-upload"></i> Select Files</a>
+            </div>
+            
+            <!-- Merge PDF -->
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-object-group"></i></div>
+                <h3 class="tool-title">Merge PDF</h3>
+                <p class="tool-desc">Combine multiple PDFs into one organized document in seconds</p>
+                <a href="#" class="btn"><i class="fas fa-upload"></i> Select Files</a>
+            </div>
+            
+            <!-- Split PDF -->
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-cut"></i></div>
+                <h3 class="tool-title">Split PDF</h3>
+                <p class="tool-desc">Extract specific pages or split by ranges from your PDF</p>
+                <a href="#" class="btn"><i class="fas fa-upload"></i> Select Files</a>
+            </div>
+            
+            <!-- Compress PDF -->
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-compress-alt"></i></div>
+                <h3 class="tool-title">Compress PDF</h3>
+                <p class="tool-desc">Reduce file size without sacrificing quality</p>
+                <a href="#" class="btn"><i class="fas fa-upload"></i> Select Files</a>
+            </div>
+            
+            <!-- PDF to JPG -->
+            <div class="tool-card">
+                <div class="tool-icon"><i class="far fa-image"></i></div>
+                <h3 class="tool-title">PDF to JPG</h3>
+                <p class="tool-desc">Convert each PDF page to a high-quality JPG image</p>
+                <a href="#" class="btn"><i class="fas fa-upload"></i> Select Files</a>
+            </div>
+            
+            <!-- JPG to PDF -->
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-file-pdf"></i></div>
+                <h3 class="tool-title">JPG to PDF</h3>
+                <p class="tool-desc">Combine multiple images into a single PDF document</p>
+                <a href="#" class="btn"><i class="fas fa-upload"></i> Select Files</a>
+            </div>
+            
+            <!-- Rotate PDF -->
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-redo"></i></div>
+                <h3 class="tool-title">Rotate PDF</h3>
+                <p class="tool-desc">Fix orientation by rotating PDF pages 90° or 180°</p>
+                <a href="#" class="btn"><i class="fas fa-upload"></i> Select Files</a>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="section-title"><script async="async" data-cfasync="false" src="//pupilchangesjustified.com/25246e4acb4820de967e930a48f95215/invoke.js"></script>
+<div id="container-25246e4acb4820de967e930a48f95215"></div>
+                <h2>Why Choose I Like PDF?</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Secure Processing</h3>
+                        <p>All files are processed securely in your browser. We don't store your documents on our servers.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Fast Processing</h3>
+                        <p>Our tools work quickly to process your files without compromising quality.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>100% Free</h3>
+                        <p>All tools are completely free with no hidden charges or watermarks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>PDF Tools</h3>
+                <ul>
+                    <li><a href="#">PDF to Word</a></li>
+                    <li><a href="#">Word to PDF</a></li>
+                    <li><a href="#">Merge PDF</a></li>
+                    <li><a href="#">Split PDF</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Image Tools</h3>
+                <ul>
+                    <li><a href="#">PDF to JPG</a></li>
+                    <li><a href="#">JPG to PDF</a></li>
+                    <li><a href="#">PNG to PDF</a></li>
+                    <li><a href="#">TIFF to PDF</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Other Tools</h3>
+                <ul>
+                    <li><a href="#">Compress PDF</a></li>
+                    <li><a href="#">Rotate PDF</a></li>
+                    <li><a href="#">Unlock PDF</a></li>
+                    <li><a href="#">Repair PDF</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 I Like PDF. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Like PDF - Free Online PDF Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* (पिछला CSS कोड यहाँ रहने दें) */
+        
+        /* नए स्टाइल्स जोड़े */
+        .upload-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .upload-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .drop-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .drop-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(255, 71, 87, 0.05);
+        }
+        
+        .drop-area.highlight {
+            border-color: var(--primary-color);
+            background-color: rgba(255, 71, 87, 0.1);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .progress-container {
+            margin-top: 1.5rem;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .file-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        
+        .process-btn {
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .download-btn {
+            background-color: var(--success-color);
+            display: none;
+            margin-top: 1rem;
+        }
+        
+        .download-btn:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <!-- (पिछला HTML कोड यहाँ रहने दें) -->
+
+    <!-- फाइल अपलोड मॉडल -->
+    <div class="upload-container" id="uploadContainer">
+        <div class="upload-box">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h3 id="toolHeading">PDF Tool</h3>
+            <div class="drop-area" id="dropArea">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                <p>अपनी फाइल यहाँ ड्रॉप करें या क्लिक करके सिलेक्ट करें</p>
+                <input type="file" id="fileInput" class="file-input" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                <button class="btn" id="browseBtn">ब्राउज़ करें</button>
+            </div>
+            
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                <div class="file-info" id="fileInfo"></div>
+            </div>
+            
+            <button class="btn process-btn" id="processBtn">प्रोसेस करें</button>
+            <a href="#" class="btn download-btn" id="downloadBtn"><i class="fas fa-download"></i> डाउनलोड करें</a>
+        </div>
+    </div>
+
+    <script>
+        // वेरिएबल्स डिफाइन करें
+        let currentTool = '';
+        const uploadContainer = document.getElementById('uploadContainer');
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const browseBtn = document.getElementById('browseBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const fileInfo = document.getElementById('fileInfo');
+        const processBtn = document.getElementById('processBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const toolHeading = document.getElementById('toolHeading');
+        
+        // सभी टूल बटन्स के लिए इवेंट लिस्नर्स
+        document.querySelectorAll('.tool-card .btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                currentTool = this.closest('.tool-card').querySelector('.tool-title').textContent;
+                toolHeading.textContent = currentTool;
+                uploadContainer.style.display = 'flex';
+                
+                // फाइल एक्सटेंशन सेट करें (टूल के अनुसार)
+                if(currentTool.includes('PDF to Word')) {
+                    fileInput.setAttribute('accept', '.pdf');
+                } else if(currentTool.includes('Word to PDF')) {
+                    fileInput.setAttribute('accept', '.doc,.docx');
+                } else if(currentTool.includes('JPG to PDF')) {
+                    fileInput.setAttribute('accept', '.jpg,.jpeg,.png');
+                } else {
+                    fileInput.setAttribute('accept', '.pdf');
+                }
+            });
+        });
+        
+        // ड्रॉप एरिया इवेंट्स
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            dropArea.classList.add('highlight');
+        }
+        
+        function unhighlight() {
+            dropArea.classList.remove('highlight');
+        }
+        
+        // ड्रॉप इवेंट हैंडलर
+        dropArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+        
+        // ब्राउज़ बटन इवेंट
+        browseBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // फाइल इनपुट चेंज इवेंट
+        fileInput.addEventListener('change', function() {
+            handleFiles(this.files);
+        });
+        
+        // क्लोज बटन इवेंट
+        closeBtn.addEventListener('click', function() {
+            uploadContainer.style.display = 'none';
+            resetUploader();
+        });
+        
+        // फाइल्स हैंडल करने का फंक्शन
+        function handleFiles(files) {
+            if(files.length > 0) {
+                const file = files[0];
+                
+                // फाइल वैलिडेशन
+                const validExtensions = fileInput.getAttribute('accept').split(',');
+                const fileExt = '.' + file.name.split('.').pop().toLowerCase();
+                
+                if(!validExtensions.includes(fileExt)) {
+                    alert('कृपया सही फाइल फॉर्मेट चुनें: ' + validExtensions.join(', '));
+                    return;
+                }
+                
+                // फाइल इन्फो दिखाएं
+                progressContainer.style.display = 'block';
+                fileInfo.innerHTML = `
+                    <strong>फाइल नाम:</strong> ${file.name}<br>
+                    <strong>फाइल साइज़:</strong> ${formatFileSize(file.size)}
+                `;
+                
+                // प्रोग्रेस बार (सिमुलेटेड)
+                simulateUpload();
+                
+                // प्रोसेस बटन दिखाएं
+                processBtn.style.display = 'inline-flex';
+            }
+        }
+        
+        // फाइल साइज़ फॉर्मेट करने का फंक्शन
+        function formatFileSize(bytes) {
+            if(bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // अपलोड सिमुलेशन
+        function simulateUpload() {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if(progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                }
+                progressBar.style.width = progress + '%';
+            }, 200);
+        }
+        
+        // प्रोसेस बटन इवेंट
+        processBtn.addEventListener('click', function() {
+            // यहाँ आप वास्तविक PDF प्रोसेसिंग कोड जोड़ेंगे
+            // अभी के लिए सिमुलेशन
+            
+            this.disabled = true;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> प्रोसेसिंग...';
+            
+            setTimeout(() => {
+                // सिमुलेटेड प्रोसेसिंग पूरी
+                this.style.display = 'none';
+                downloadBtn.style.display = 'inline-flex';
+                fileInfo.innerHTML += '<br><strong>स्टेटस:</strong> प्रोसेसिंग पूरी हुई!';
+            }, 2000);
+        });
+        
+        // डाउनलोड बटन इवेंट (सिमुलेशन)
+        downloadBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('यह एक डेमो है। असली वेबसाइट में यहाँ आपकी प्रोसेस्ड फाइल डाउनलोड होगी।');
+        });
+        
+        // अपलोडर रीसेट करें
+        function resetUploader() {
+            progressContainer.style.display = 'none';
+            progressBar.style.width = '0%';
+            fileInfo.textContent = '';
+            processBtn.style.display = 'none';
+            processBtn.disabled = false;
+            processBtn.innerHTML = 'प्रोसेस करें';
+            downloadBtn.style.display = 'none';
+            fileInput.value = '';
+        }
+    </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '92bc6da70b536dd41281b6e3ff6dce4e',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//pupilchangesjustified.com/92bc6da70b536dd41281b6e3ff6dce4e/invoke.js"></script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '92bc6da70b536dd41281b6e3ff6dce4e',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//pupilchangesjustified.com/92bc6da70b536dd41281b6e3ff6dce4e/invoke.js"></script>
+<script type='text/javascript' src='//pupilchangesjustified.com/96/4a/5b/964a5bb161528b754e8b66080c91d9bd.js'></script>
+<script async="async" data-cfasync="false" src="//pupilchangesjustified.com/25246e4acb4820de967e930a48f95215/invoke.js"></script>
+<div id="container-25246e4acb4820de967e930a48f95215"></div>
+<script type='text/javascript' src='//pupilchangesjustified.com/81/67/99/8167998bcab3e120bf0e36d863356ef2.js'></script>
+<script async="async" data-cfasync="false" src="//pupilchangesjustified.com/25246e4acb4820de967e930a48f95215/invoke.js"></script>
+<div id="container-25246e4acb4820de967e930a48f95215"></div>
+<script async="async" data-cfasync="false" src="//pupilchangesjustified.com/25246e4acb4820de967e930a48f95215/invoke.js"></script>
+<div id="container-25246e4acb4820de967e930a48f95215"></div>

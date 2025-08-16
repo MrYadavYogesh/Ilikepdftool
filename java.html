@@ -1,0 +1,14 @@
+// PDF पेज काउंट चेक करने का उदाहरण
+async function getPageCount(file) {
+    const arrayBuffer = await file.arrayBuffer();
+    const loadingTask = pdfjsLib.getDocument(arrayBuffer);
+    const pdf = await loadingTask.promise;
+    return pdf.numPages;
+}
+
+// प्रोसेस बटन इवेंट में जोड़ें
+processBtn.addEventListener('click', async function() {
+    const file = fileInput.files[0];
+    const pageCount = await getPageCount(file);
+    alert(`इस PDF में ${pageCount} पेज हैं`);
+});
